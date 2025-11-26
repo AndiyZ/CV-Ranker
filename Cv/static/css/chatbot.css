@@ -1,0 +1,238 @@
+:root {
+    --primary: #6366F1;
+    --primary-dark: #4F46E5;
+    --primary-light: #EEF2FF;
+    --text: #ffffff;
+    --text-light: #ffffff;
+    --bg-light: black;
+    --border: #191919;
+    --white: #000000;
+    --black: #000000;
+    --container-width: 1280px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    line-height: 1.5;
+    background-color: var(--white);
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 32px;
+}
+
+/* Navigation */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background-color: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(3px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    padding: 15px;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.logo img {
+    height: 40px;
+    width: auto;
+}
+
+.history-btn:hover {
+    background: rgba(99, 102, 241, 0.3);
+}
+
+.history-btn svg {
+    fill: currentColor;
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: -350px;
+    width: 350px;
+    height: 100vh;
+    background-color: var(--bg-light);
+    z-index: 99;
+    transition: right 0.3s ease;
+    padding: 90px 20px 20px;
+    overflow-y: auto;
+    border-left: 1px solid var(--border);
+}
+
+.sidebar.open {
+    right: 0;
+}
+
+/* Particles */
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    background-color: var(--bg-light);
+}
+
+/* Analysis Section */
+.analysis-section {
+    padding: 100px 0;
+    min-height: 100vh;
+    position: relative;
+    z-index: 2;
+}
+
+.analysis-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.chat-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: #191919;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 600px;
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.bot-message, .user-message {
+    max-width: 80%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    line-height: 1.5;
+}
+
+.bot-message {
+    align-self: flex-start;
+    background-color: rgba(99, 102, 241, 0.1);
+    border-bottom-left-radius: 4px;
+}
+
+.user-message {
+    align-self: flex-end;
+    background-color: var(--primary);
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+.message-content p {
+    margin-bottom: 8px;
+}
+
+.analysis-summary {
+    padding-left: 20px;
+    margin: 10px 0;
+}
+
+.analysis-summary li {
+    margin-bottom: 8px;
+}
+
+.chat-input {
+    display: flex;
+    padding: 15px;
+    border-top: 1px solid var(--border);
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+}
+
+.chat-input button {
+    margin-left: 10px;
+    padding: 0 20px;
+}
+
+.send-icon {
+    width: 20px;
+    height: 20px;
+    fill: white;
+}
+
+.quick-questions {
+    padding: 15px;
+    border-top: 1px solid var(--border);
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.quick-questions p {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 10px;
+}
+
+.quick-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.quick-btn {
+    padding: 8px 12px;
+    background-color: rgba(99, 102, 241, 0.1);
+    color: var(--primary);
+    border: none;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.quick-btn:hover {
+    background-color: rgba(99, 102, 241, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .chat-container {
+        height: 70vh;
+    }
+    
+    .sidebar {
+        width: 250px;
+        padding: 80px 15px 15px;
+    }
+}

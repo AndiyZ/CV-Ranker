@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <!-- لا تغير هذا الجزء -->
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>CV Analysis Chat | Balaha</title>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+            rel="stylesheet">
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+        <link rel="stylesheet" href="/static/css/chatbot.css">
+    </head>
+    <body>
+        <!-- لا تغير هذا الجزء -->
+        <canvas class="particles"></canvas>
+
+        <nav class="navbar">
+            <div class="container nav-container">
+                <a href="/static/html/index.html" class="logo">
+                    <img src="/static/images/pngimg.com - dates_PNG11068.png"
+                        alt="Logo">
+                </a>
+            </div>
+        </nav>
+
+        <section class="analysis-section">
+            <div class="container">
+                <div class="analysis-header" data-aos="fade-up">
+                    <h2 class="section-title">Resume Analysis Assistant</h2>
+                    <p class="section-description">
+                        Ask questions about your Resume analysis results
+                    </p>
+                </div>
+
+                <div class="chat-container" data-aos="fade-up"
+                    data-aos-delay="400">
+                    <div class="chat-messages" id="chat-messages"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- لا تغير هذا الجزء -->
+        <script
+            src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+        <script src="/static/js/chatbot.js"></script>
+
+        <script>
+  // قراءة البيانات من sessionStorage وطباعة لفحص البنية
+  document.addEventListener('DOMContentLoaded', () => {
+    const raw = sessionStorage.getItem('cv_rank_result');
+    console.log("raw cv_rank_result:", raw);
+
+    let res;
+    try {
+      res = JSON.parse(raw);
+      console.log("parsed res:", res);
+    } catch (e) {
+      console.error("Failed to parse cv_rank_result:", e);
+      return;
+    }
+
+    // إذا كانت النتائج في مصفوفة، خُذ العنصر الأول
+    const data = Array.isArray(res.results) ? res.results[0] : res;
+
+    const chat = document.getElementById('chat-messages');
+    let html = '';
+
+    if (data.feedback) {
+      html += `<div class="bot-message"><strong>${data.feedback}</strong></div>`;
+    }
+    if (data.score !== undefined) {
+      html += `<div class="bot-message"><b>Score:</b> ${data.score}</div>`;
+    }
+    if (data.matched_skills?.length) {
+      html += `<div class="bot-message"><b>Matched Skills:</b> ${data.matched_skills.join(', ')}</div>`;
+    }
+    if (data.missing_skills?.length) {
+      html += `<div class="bot-message"><b>Missing Skills:</b> ${data.missing_skills.join(', ')}</div>`;
+    }
+    if (data.qna) {
+      if (data.qna.how_to_improve) {
+        html += `<div class="bot-message"><b>How to improve:</b> ${data.qna.how_to_improve}</div>`;
+      }
+      if (data.qna.strongest_skills) {
+        html += `<div class="bot-message"><b>Strongest Skills:</b> ${data.qna.strongest_skills}</div>`;
+      }
+      if (data.qna.weak_areas) {
+        html += `<div class="bot-message"><b>Weak Areas:</b> ${data.qna.weak_areas}</div>`;
+      }
+    }
+
+    chat.innerHTML = html;
+  });
+  </script>
+    </body>
+</html>

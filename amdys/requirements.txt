@@ -1,0 +1,13 @@
+fitz
+flask
+flask_login
+flask_sqlalchemy
+flask_wtf
+joblib
+models
+os
+secrets
+spacy
+static
+werkzeug
+wtforms

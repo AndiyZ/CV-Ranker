@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>CV Analysis Chat | Balaha</title>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+            rel="stylesheet">
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+        <link rel="stylesheet" href="/static/css/chatbot.css">
+    </head>
+    <body>
+        <canvas class="particles"></canvas>
+
+        <nav class="navbar">
+            <div class="container nav-container">
+                <a href="/static/html/index.html" class="logo">
+                    <img src="/static/images/pngimg.com - dates_PNG11068.png"
+                        alt="Logo">
+                </a>
+            </div>
+        </nav>
+
+        <section class="analysis-section">
+            <div class="container">
+                <div class="analysis-header" data-aos="fade-up">
+                    <h2 class="section-title">Resume Analysis Assistant</h2>
+                    <p class="section-description">Ask questions about your
+                        Resume analysis results</p>
+                </div>
+
+                <!-- Job Selection Dropdown -->
+                <div class="job-dropdown" data-aos="fade-up" data-aos-delay="200">
+                  <button class="job-btn" id="jobDropdownBtn">Select Your Job</button>
+                  <div class="dropdown-content" id="jobDropdown">
+                    <a href="#" data-job="Data Analyst">Data Analyst</a>
+                    <a href="#" data-job="Data Scientist">Data Scientist</a>
+                    <a href="#" data-job="Machine Learning Engineer">Machine Learning Engineer</a>
+                  </div>
+                </div>
+
+                <div class="chat-container" data-aos="fade-up"
+                    data-aos-delay="400">
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="bot-message">
+                            <div class="message-content">
+                                <p>Hello! I've analyzed your CV. Here's a quick
+                                    summary:</p>
+                                <ul class="analysis-summary">
+                                    <li><strong>Match Score:</strong> 87% with
+                                        the target job</li>
+                                    <li><strong>Strong Areas:</strong> Python,
+                                        Project Management</li>
+                                    <li><strong>Suggestions:</strong> Add more
+                                        metrics to experience</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quick-questions">
+                        <p>Quick questions:</p>
+                        <div class="quick-buttons">
+                            <button class="quick-btn">How can I improve my
+                                CV?</button>
+                            <button class="quick-btn">What are my strongest
+                                skills?</button>
+                            <button class="quick-btn">Show me weak
+                                areas</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <script
+            src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+        <script src="/static/js/chatbot.js"></script>
+        <script>
+        // --- Job dropdown logic ---
+        document.querySelectorAll('#jobDropdown a').forEach(el => {
+          el.addEventListener('click', e => {
+            e.preventDefault();
+            const job = el.getAttribute('data-job');
+            document.getElementById('jobDropdownBtn').textContent = job;
+            document.getElementById('jobDropdownBtn').setAttribute('data-selected-job', job);
+          });
+        });
+
+        // --- Send a message and append to chat ---
+        function sendMessageToAPI(message) {
+          const job = document.getElementById('jobDropdownBtn').getAttribute('data-selected-job') || '';
+          fetch('/api/chat', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ message: message, job: job })
+          })
+          .then(res => res.json())
+          .then(data => {
+            const container = document.getElementById('chat-messages');
+            // user's message
+            const userDiv = document.createElement('div');
+            userDiv.classList.add('user-message');
+            userDiv.innerHTML = `<div class="message-content"><p>${message}</p></div>`;
+            container.appendChild(userDiv);
+            // bot's reply
+            const botDiv = document.createElement('div');
+            botDiv.classList.add('bot-message');
+            botDiv.innerHTML = `<div class="message-content"><p>${data.reply}</p></div>`;
+            container.appendChild(botDiv);
+            // scroll down
+            container.scrollTop = container.scrollHeight;
+          });
+        }
+
+        // --- Quick question buttons ---
+        document.querySelectorAll('.quick-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            sendMessageToAPI(btn.textContent.trim());
+          });
+        });
+        </script>
+    </body>
+</html>
